@@ -1,5 +1,7 @@
 # Computer Systems and Digital Literacy
 
+> **Interactive Stage 1 (all 8 lessons):** [open the web application](../../interactive/stage-01/index.html?lang=en). No registration; progress is stored locally in your browser.
+
 
 > **Interactive version of Lesson 1:** [open the simulations and knowledge checks](../../interactive/lesson-01/index.html?lang=en). No sign-up; progress is stored in your browser.
 Stage 1 — Computer Systems and Digital
