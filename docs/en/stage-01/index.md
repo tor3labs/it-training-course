@@ -1,5 +1,7 @@
 # Computer Systems and Digital Literacy
 
+
+> **Interactive version of Lesson 1:** [open the simulations and knowledge checks](../../interactive/lesson-01/index.html?lang=en). No sign-up; progress is stored in your browser.
 Stage 1 — Computer Systems and Digital
 Literacy
 Eight individual lessons · approximately 12 guided hours · Windows 11.
