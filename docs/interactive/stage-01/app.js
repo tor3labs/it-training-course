@@ -21,7 +21,7 @@ if(!Array.isArray(state.open)||state.open.length!==2)state.open=['',''];
 if(!Array.isArray(state.report)||state.report.length!==5)state.report=blank().report;
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(_){storage=false;}progress();};
 const flag=(k)=>{state.flags[k]=true;save();};
-function url(n){return n===1?`../lesson-01/index.html?lang=${lang}`:n===0?`index.html?lang=${lang}`:`lesson-${String(n).padStart(2,'0')}.html?lang=${lang}`;}
+function url(n){return n===0?`index.html?lang=${lang}`:`lesson-${String(n).padStart(2,'0')}.html?lang=${lang}`;}
 function allDone(n){if(n===1){try{const s=JSON.parse(localStorage.getItem('it-lab-s1-l1-progress-v1')||'{}');return s.flags&&Object.keys(s.flags).length>=6;}catch(_){return false;}}try{const p=JSON.parse(localStorage.getItem(stageBase+n+'-v3')||'{}');return ['sim','decision','quiz','report'].every(x=>p.flags&&p.flags[x]);}catch(_){return false;}}
 function progress(){if(lesson){const num=['sim','decision','quiz','report'].filter(x=>state.flags[x]).length;$('#progress-fill').style.width=(num*25)+'%';$('#progress-count').textContent=`${num} / 4`;}
   const summary=$('#stage-count');if(summary)summary.textContent=Array.from({length:8},(_,i)=>allDone(i+1)?1:0).reduce((a,b)=>a+b,0)+' / 8';}
