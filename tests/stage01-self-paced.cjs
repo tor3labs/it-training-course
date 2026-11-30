@@ -112,7 +112,7 @@ const server=http.createServer(async(req,res)=>{try{
     assert.equal(await select('.sp-open textarea').count(),2);
     assert.ok(await select('[id^="sp-report-"]').count()>=5);
     assert.equal(await select('#sidebar .lessonlink.current').count(),1);
-    const images=await p.evaluate(()=>Array.from(document.querySelectorAll('#reading img')).map(x=>({ok:x.complete&&x.naturalWidth>0,src:x.getAttribute('src')?.slice(0,40)})));
+    const images=await p.evaluate(async()=>{const imgs=Array.from(document.querySelectorAll('#reading img'));for(const x of imgs)x.loading='eager';return Promise.all(imgs.map(async x=>{try{await x.decode();}catch(_){}return {ok:x.complete&&x.naturalWidth>0,src:x.getAttribute('src')?.slice(0,40)};}));});
     assert.ok(images.length>0&&images.every(x=>x.ok),JSON.stringify(images));
     assert.equal(errors.length,0,errors.join('\n'));
    }
