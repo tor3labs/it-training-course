@@ -2322,5 +2322,58 @@ window.ITLAB_SP_DATA={
         ]
       ]
     ]
+  },
+  "feedback": {
+    "ru": {
+      "explore": "Изучите все шесть компонентов, пройдите путь фотографии до конца, проверьте два режима RAM (хватает и не хватает), выберите конфигурацию для всех трёх сценариев.",
+      "memory": "Измените нагрузку и объём RAM, чтобы увидеть как свободную память, так и нехватку.",
+      "compare": "Выберите и объясните конфигурацию отдельно для каждого из трёх сценариев.",
+      "process": "Запустите все три разных приложения, затем закройте хотя бы одно. Сравните показания.",
+      "wrongOrder": "Это действие пока не подходит. Выполните следующий указанный шаг; состояние файлов не изменено.",
+      "wrongHyp": "Эта гипотеза не соответствует наиболее загруженному ресурсу в условных данных. Сравните три показателя и попробуйте ещё раз.",
+      "hypReasons": [
+        "Диск загружен значительно сильнее CPU и RAM; исследуйте операции ввода-вывода. Это не доказательство поломки диска.",
+        "Память почти заполнена, активность диска может быть связана с подкачкой. Проверьте память и рабочую нагрузку.",
+        "CPU почти полностью занят при обработке видео; эта задача вычислительно тяжёлая, а не обязательно неисправность."
+      ],
+      "backupQuestion": "Какое содержимое должно быть в восстановленном файле после восстановления из старой копии?",
+      "backupWrong": "Старый бэкап создан до изменения. Сравните восстановленную заметку с содержимым копии.",
+      "backupCorrect": "Верно: восстановлена сохранённая версия 1, а не более поздняя версия 2.",
+      "practice8": "Это учебная приёмка по условным данным, а не автоматическое обследование компьютера. Реальную работу оцените в рубрике раздела отчёта."
+    },
+    "en": {
+      "explore": "Explore all six components, finish the photo journey, observe both sufficient and insufficient RAM, and select a configuration for each of the three scenarios.",
+      "memory": "Change workload and RAM to see both spare capacity and shortage.",
+      "compare": "Make and explain a choice for each of the three scenarios.",
+      "process": "Launch all three distinct apps, then close at least one. Compare readings.",
+      "wrongOrder": "That action is not appropriate yet. Follow the next stated step; the files are unchanged.",
+      "wrongHyp": "This hypothesis does not match the busiest resource in the fictional readings. Compare all three readings and retry.",
+      "hypReasons": [
+        "Disk usage is much higher than CPU/RAM; investigate I/O. It does not prove a disk fault.",
+        "Memory is nearly full; disk bursts may be paging. Inspect memory and workload.",
+        "CPU is nearly saturated during video processing; the task is computation-heavy, not necessarily a fault."
+      ],
+      "backupQuestion": "What should the restored file contain after recovery from the earlier copy?",
+      "backupWrong": "The old backup was made before editing. Compare the restored note with the copy.",
+      "backupCorrect": "Correct: the saved Version 1 was recovered, not later Version 2.",
+      "practice8": "This is a fictional acceptance checklist, not an automatic inspection of your PC. Assess real work using the report rubric."
+    },
+    "hy": {
+      "explore": "Ուսումնասիրեք բոլոր վեց բաղադրիչները, ավարտեք լուսանկարի ուղին, դիտեք RAM-ի բավարար և անբավարար վիճակները, ընտրեք կազմաձև երեք իրավիճակներից յուրաքանչյուրի համար։",
+      "memory": "Փոխեք բեռնվածությունն ու RAM-ի ծավալը, որպեսզի տեսնեք և՛ ազատ հիշողություն, և՛ պակաս։",
+      "compare": "Յուրաքանչյուր երեք իրավիճակի համար առանձին ընտրություն կատարեք և հիմնավորեք։",
+      "process": "Գործարկեք երեք տարբեր ծրագրերը, ապա փակեք առնվազն մեկը։ Համեմատեք ցուցանիշները։",
+      "wrongOrder": "Այս գործողությունը դեռ ճիշտ չէ։ Կատարեք նշված հաջորդ քայլը․ ֆայլերը չեն փոխվել։",
+      "wrongHyp": "Այս վարկածը չի համապատասխանում մոդելային տվյալների ամենաբեռնված ռեսուրսին։ Համեմատեք երեք ցուցանիշները և կրկնեք։",
+      "hypReasons": [
+        "Սկավառակի բեռնվածությունը շատ ավելի մեծ է CPU/RAM-ից․ ուսումնասիրեք մուտք/ելքի գործողությունները։ Սա սկավառակի խափանման ապացույց չէ։",
+        "Հիշողությունը գրեթե լիքն է, սկավառակի պարբերական ակտիվությունը կարող է լինել paging-ից։ Ստուգեք RAM-ը և բեռնվածությունը։",
+        "Տեսանյութ մշակելիս CPU-ն գրեթե ամբողջությամբ զբաղված է․ խնդիրը հաշվարկատար է, ոչ պարտադիր անսարքություն։"
+      ],
+      "backupQuestion": "Հին պատճենից վերականգնելուց հետո ի՞նչ պետք է պարունակի վերականգնված ֆայլը։",
+      "backupWrong": "Հին պատճենը ստեղծվել է փոփոխությունից առաջ։ Համեմատեք վերականգնված ֆայլը պատճենի հետ։",
+      "backupCorrect": "Ճիշտ է․ վերականգնվել է պահպանված 1-ին տարբերակը, ոչ թե հետագա 2-րդը։",
+      "practice8": "Սա պայմանական տվյալներով ընդունման ցուցակ է, ոչ ձեր համակարգչի ավտոմատ ստուգում։ Իրական աշխատանքը գնահատեք հաշվետվության չափանիշներով։"
+    }
   }
 };
