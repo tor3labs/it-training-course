@@ -58,7 +58,6 @@ document.title=window.COURSE_CONFIG.ui.title+' · IT / LAB';
   if(!top||!layout||!side||!main||!hero)throw new Error('Lesson 1 original markup changed');
   const title=hero.querySelector('h1')?.textContent.trim()||L.stages[0];
   const prefix={ru:'Урок 1. ',hy:'Դաս 1․ ',en:'Lesson 1. '}[lang]||'Lesson 1. ';const titleWithNumber=title.startsWith(prefix)?title:prefix+title;
-  const chapters=[...side.querySelectorAll('.toc a')].map(a=>({href:a.getAttribute('href'),title:a.textContent.trim()}));
   function completed(n){
     try{
       if(n===1){const s=JSON.parse(localStorage.getItem('it-lab-s1-l1-progress-v1')||'{}');return !!s.flags&&['explore','journey','memory','compare','quiz','report'].every(k=>!!s.flags[k]);}
@@ -68,16 +67,14 @@ document.title=window.COURSE_CONFIG.ui.title+' · IT / LAB';
   top.outerHTML='<header class="top"><div class="topinner"><a class="brand" href="'+url(0)+'">IT<b>/</b>LAB</a><nav class="toplinks"><a id="home-link" href="'+url(0)+'">'+esc(L.home)+'</a><div id="lang-buttons" class="lang" role="group" aria-label="'+esc(L.language)+'">'+['ru','hy','en'].map(l=>'<button type="button" data-lang="'+l+'" class="'+(l===lang?'active':'')+'" aria-pressed="'+(l===lang?'true':'false')+'">'+l.toUpperCase()+'</button>').join('')+'</div></nav></div></header>';
   const list=L.stages.map((t,i)=>'<a class="lessonlink '+(i===0?'current':'')+'" href="'+url(i+1)+'"'+(i===0?' aria-current="page"':'')+'><span>'+(i+1)+'</span>'+esc(t)+(completed(i+1)?' ✓':'')+'</a>').join('');
   const nav=['reading','lab','quiz','report'].map((id,i)=>'<a href="#'+id+'">'+esc([L.reading,L.lab,L.quiz,L.report][i])+'</a>').join('');
-  const chapter=chapters.length?'<details class="topic-outline" open><summary>'+esc(L.reading)+' · '+chapters.length+'</summary><div class="topic-list">'+chapters.map(x=>'<a href="'+esc(x.href)+'">'+esc(x.title)+'</a>').join('')+'</div></details>':'';
   side.className='side';side.id='sidebar';
-  side.innerHTML='<div class="sidecap">'+esc(L.course)+'</div><div class="sidelinks">'+list+'</div><div class="sep"></div><div class="sectionnav">'+nav+chapter+'</div><div class="sideprogress"><b>'+esc(L.progress)+'</b><div class="meter"><div id="progress-fill"></div></div><div class="small" id="progress-count">0 / 6</div><div class="small">'+esc(L.progress_note)+'</div></div>';
+  side.innerHTML='<div class="sidecap">'+esc(L.course)+'</div><div class="sidelinks">'+list+'</div><div class="sep"></div><div class="sectionnav">'+nav+'</div><div class="sideprogress"><b>'+esc(L.progress)+'</b><div class="meter"><div id="progress-fill"></div></div><div class="small" id="progress-count">0 / 6</div><div class="small">'+esc(L.progress_note)+'</div></div>';
   layout.className='layout';main.className='main';
   hero.outerHTML='<section class="hero" id="intro"><div class="eyebrow">'+esc(L.stages[0])+' · 1 / 8</div><h1>'+esc(titleWithNumber)+'</h1><p>'+esc(L.course)+'</p><div class="meta"><span>'+esc(L.privacy)+'</span><span>Windows 11</span><span>RU · HY · EN</span></div><div class="heroactions"><a class="primary" href="#reading">'+esc(L.start)+'</a><a href="#lab">'+esc(L.try)+'</a></div></section>';
   const reading=document.getElementById('lesson');if(!reading)throw Error('Theory missing');
   reading.className='panel';reading.id='reading';
   for(const id of ['lab','quiz','report']){const el=document.getElementById(id);if(!el)throw Error('Missing '+id);el.className='panel';}
   const safeNote=main.querySelector('.rule-strap');if(safeNote){const note=document.createElement('p');note.className='tip';note.textContent=safeNote.textContent.trim();document.getElementById('lab').prepend(note);safeNote.remove();}
-  if(matchMedia('(max-width:1000px)').matches)side.querySelector('.topic-outline')?.removeAttribute('open');
   const f=main.querySelector('.footer');if(f)f.className='sitefoot';
   const footer=document.createElement('div');footer.className='navfooter';
   footer.innerHTML='<a class="button" href="'+url(0)+'">← '+esc(L.home)+'</a><a class="button primary" href="'+url(2)+'">'+esc(L.next_lesson)+' 2 →</a>';
