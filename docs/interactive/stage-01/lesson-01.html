@@ -199,6 +199,7 @@ document.title=window.COURSE_CONFIG.ui.title+' · IT / LAB';
   // Native quiz without sending results anywhere.
   SP.quiz({n:1,lang,s:state,save,questions:t.quiz_questions,openQuestions:t.open_questions,container:$('#quiz-app'),ui:t});
   SP.report({n:1,lang,s:state,save,container:$('#report-app'),title:t.title,openQuestions:t.open_questions,oldFields:t.report_fields});
+  SP.resetSimulation(1,state,save,lang,$('#lab'));
   $('#reset-btn')?.addEventListener('click',()=>{
     if(!window.confirm(t.confirm_reset))return;
     state=empty();save();window.location.reload();

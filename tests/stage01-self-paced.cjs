@@ -136,6 +136,18 @@ const server=http.createServer(async(req,res)=>{try{
   await select('#sp-import').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"format":"wrong"}')});
   await p.waitForFunction(()=>document.querySelector('#sp-transfer-status')?.textContent?.length>0);assert.equal(await select('#stage-count').textContent(),'8 / 8');
   console.log('PASS export/import and invalid backup rejection');
+  // Preserve previous-edition notes and tested answers; old flags alone must not pass.
+  const legacy=await browser.newContext();const lp=await legacy.newPage();
+  await lp.goto(base+'lesson-01.html?lang=ru');
+  await lp.evaluate(()=>localStorage.setItem('it-lab-s1-l1-progress-v1',JSON.stringify({flags:{explore:true,journey:true,memory:true,compare:true,quiz:true,report:true},best:0,answers:[0,0,0,0,0,0],visited:['cpu','ram','ssd'],journey:4,ram:8,demand:6,scenario:'office',choice:'A',open:['legacy answer',''],report:['legacy CPU','','','','','']})));
+  await lp.reload();assert.equal(await lp.locator('.sp-old').count(),1);assert.equal(await lp.locator('#open-0').inputValue(),'legacy answer');
+  assert.deepEqual(await lp.evaluate(()=>ITLAB_SP.status(1)),[false,false,false,false]);await legacy.close();
+  // Reset only the practice, not quiz, open answers or report.
+  await go(2,'en');p.once('dialog',d=>d.accept());await click('#sp-reset-sim');await p.waitForFunction(()=>window.ITLAB_SP&&ITLAB_SP.status(2)[0]===false);
+  assert.deepEqual(await status(2),[false,true,true,true]);
+  await go(1,'en');p.once('dialog',d=>d.accept());await click('#sp-reset-sim');await p.waitForFunction(()=>window.ITLAB_SP&&ITLAB_SP.status(1)[0]===false);
+  assert.deepEqual(await status(1),[false,true,true,true]);
+  console.log('PASS legacy notes and simulation-only reset');
   await p.setViewportSize({width:390,height:844});await go(1,'en');assert.equal(await select('#sidebar .lessonlink').count(),8);
   const sizes=await p.evaluate(()=>({window:innerWidth,scroll:document.documentElement.scrollWidth}));assert.ok(sizes.scroll<=sizes.window+2,JSON.stringify(sizes));
   assert.equal(errors.length,0,errors.join('\n'));console.log('PASS mobile viewport; no page errors');

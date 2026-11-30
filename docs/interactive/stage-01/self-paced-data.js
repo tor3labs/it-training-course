@@ -43,7 +43,14 @@ window.ITLAB_SP_DATA={
       "manual": "Без Windows: выполните тренажёр, используйте учебный пример и пометьте наблюдения как модель. Реальные действия и навыки, которые нельзя проверить, не отмечайте выполненными.",
       "optional": "Дополнительное задание",
       "privacy": "Не записывайте пароли, серийные номера, имена учётных записей или личные пути.",
-      "progressNote": "Пройдено по результатам тренажёра, теста, самооценки ответов и отчёта. Переходы между уроками свободны."
+      "progressNote": "Пройдено по результатам тренажёра, теста, самооценки ответов и отчёта. Переходы между уроками свободны.",
+      "resetSim": "Начать тренажёр заново",
+      "resetSimConfirm": "Сбросить только тренажёр и ситуационное задание? Ответы на тесты и отчёты сохранятся.",
+      "review": "Что ещё стоит завершить",
+      "noReview": "Все уроки успешно завершены по установленным критериям.",
+      "total": "Сумма лучших результатов тестов",
+      "remaining": "Выполните оставшиеся задания по ссылкам ниже.",
+      "quizAttempted": "Тестов с результатом"
     },
     "en": {
       "route": "Self-paced learning route",
@@ -87,7 +94,14 @@ window.ITLAB_SP_DATA={
       "manual": "Without Windows: use the simulation and worked example, and label observations as simulated. Do not mark real actions or skills that you could not verify as completed.",
       "optional": "Optional challenge",
       "privacy": "Do not record passwords, serial numbers, account names or personal paths.",
-      "progressNote": "Completion reflects simulation, quiz, answer self-check and report. Navigation between lessons remains unrestricted."
+      "progressNote": "Completion reflects simulation, quiz, answer self-check and report. Navigation between lessons remains unrestricted.",
+      "resetSim": "Restart simulation",
+      "resetSimConfirm": "Reset only the simulation and scenario? Quiz answers and reports will be preserved.",
+      "review": "What to finish or review",
+      "noReview": "All lessons meet the completion criteria.",
+      "total": "Total of best quiz scores",
+      "remaining": "Complete the remaining tasks using the links below.",
+      "quizAttempted": "Quizzes with a score"
     },
     "hy": {
       "route": "Ինքնուրույն ուսուցման քայլերը",
@@ -131,7 +145,14 @@ window.ITLAB_SP_DATA={
       "manual": "Եթե Windows չունեք, կատարեք վարժանքը, օգտագործեք օրինակը և դիտարկումները նշեք որպես մոդելային։ Չստուգված իրական գործողությունները կամ հմտությունները մի նշեք կատարված։",
       "optional": "Լրացուցիչ առաջադրանք",
       "privacy": "Մի գրանցեք գաղտնաբառեր, սերիական համարներ, հաշիվների անուններ կամ անձնական ուղիներ։",
-      "progressNote": "Ավարտը հիմնված է վարժանքի, թեստի, բաց պատասխանների ինքնաստուգման և հաշվետվության վրա։ Դասերի միջև անցումները ազատ են։"
+      "progressNote": "Ավարտը հիմնված է վարժանքի, թեստի, բաց պատասխանների ինքնաստուգման և հաշվետվության վրա։ Դասերի միջև անցումները ազատ են։",
+      "resetSim": "Վարժանքը սկսել նորից",
+      "resetSimConfirm": "Զրոյացնե՞լ միայն վարժանքն ու իրավիճակային առաջադրանքը։ Թեստերի պատասխաններն ու հաշվետվությունները կպահպանվեն։",
+      "review": "Ինչը դեռ պետք է ավարտել",
+      "noReview": "Բոլոր դասերի ավարտի չափանիշները կատարված են։",
+      "total": "Թեստերի լավագույն արդյունքների գումարը",
+      "remaining": "Ավարտեք մնացած առաջադրանքները ստորև բերված հղումներով։",
+      "quizAttempted": "Արդյունքով թեստեր"
     }
   },
   "lessons": [

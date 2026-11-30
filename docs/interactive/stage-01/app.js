@@ -103,5 +103,5 @@ function sim(){const box=$('#simulation');let s=state.sim;
 }
 function quiz(){SP.quiz({n:lesson,lang,s:state,save,questions:D.quiz,openQuestions:D.open,container:$('#quiz-body'),ui:L});}
 function report(){SP.report({n:lesson,lang,s:state,save,container:$('#report-body'),title:D.title,openQuestions:D.open,oldFields:L.fields});}
-nav();if(lesson){sim();decision();quiz();report();$('#reset').onclick=()=>{if(!confirm(L.confirm))return;state=blank();save();location.reload();};}else SP.overview(lang,L);progress();
+nav();if(lesson){sim();decision();quiz();report();SP.resetSimulation(lesson,state,save,lang,$('#lab'));$('#reset').onclick=()=>{if(!confirm(L.confirm))return;state=blank();save();location.reload();};}else SP.overview(lang,L);progress();
 })();

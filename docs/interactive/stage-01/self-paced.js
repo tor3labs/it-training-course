@@ -121,12 +121,23 @@ function report({n,lang,s,save,container,title,openQuestions,oldFields}){
  };
  textStatus(status(n,s)[3]?L.done+' · '+savedMessage():savedMessage());
 }
+function resetSimulation(n,s,save,lang,host){
+ const L=data.common[lang],b=document.createElement('button');b.type='button';b.className='button';b.id='sp-reset-sim';b.textContent=L.resetSim;
+ b.addEventListener('click',()=>{if(!confirm(L.resetSimConfirm))return;
+  if(n===1){s.visited=[];s.journey=0;s.ram=8;s.demand=6;s.scenario='office';s.choice=null;s.memorySeen={};s.compareChoices={};for(const k of ['explore','journey','memory','compare'])delete s.flags[k];}
+  else{s.sim={};s.decision=null;delete s.flags.sim;delete s.flags.decision;}
+  save();location.reload();
+ });
+ const row=document.createElement('div');row.className='row';row.append(b);host.append(row);
+}
 function overview(lang,ui){
  const L=data.common[lang],main=document.querySelector('.main');if(!main)return;
  const sec=document.createElement('section');sec.className='panel';sec.id='stage-results';main.append(sec);
  const names=[L.sim,L.quiz,L.open,L.report];
+ const rows=()=>Array.from({length:8},(_,i)=>({n:i+1,s:read(i+1),status:status(i+1)}));
+ const reviewHTML=()=>{const r=rows(),missing=r.filter(x=>!x.status.every(Boolean));const scored=r.filter(x=>Number.isInteger(x.s.best));return '<p><b>'+e(L.total)+': '+scored.reduce((sum,x)=>sum+x.s.best,0)+' / 48</b> · '+e(L.quizAttempted)+': '+scored.length+' / 8</p><h3>'+e(L.review)+'</h3>'+(missing.length?'<p>'+e(L.remaining)+'</p><ul>'+missing.map(x=>'<li><a href="lesson-0'+x.n+'.html?lang='+lang+'">'+e(ui.stages[x.n-1])+'</a> — '+x.status.map((ok,i)=>ok?'':names[i]).filter(Boolean).map(e).join(', ')+'</li>').join('')+'</ul>':'<p class="feedback">'+e(L.noReview)+'</p>');};
  const render=()=>{
-  sec.innerHTML='<h2>'+e(L.summary)+'</h2><p>'+e(L.progressNote)+'</p><div class="sp-summary-table"><table><thead><tr><th>IT/LAB</th>'+names.map(x=>'<th>'+e(x)+'</th>').join('')+'<th>'+e(L.score)+'</th></tr></thead><tbody>'+Array.from({length:8},(_,i)=>{const n=i+1,s=read(n),st=status(n,s);return '<tr><td><a href="lesson-0'+n+'.html?lang='+lang+'">'+n+'. '+e(ui.stages[i])+'</a></td>'+st.map((x,j)=>'<td title="'+e(x?L.done:L.todo)+'" aria-label="'+e(x?L.done:L.todo)+'">'+(x?'✓':'—')+(j>=2?'<small> '+e(L.self)+'</small>':'')+'</td>').join('')+'<td>'+(Number.isInteger(s.best)?s.best+' / 6':'—')+'</td></tr>';}).join('')+'</tbody></table></div><p><strong>'+e(L.final)+': '+rubric(8,read(8)).score+' / 40 · '+e(rubric(8,read(8)).passed?L.passed:L.notPassed)+'</strong></p><p class="small">'+e(L.privacy)+'</p><div class="row"><button type="button" class="button" id="sp-export">'+e(L.exportProgress)+'</button><label class="button">'+e(L.importProgress)+'<input type="file" id="sp-import" accept="application/json,.json" style="max-width:180px"></label></div><p id="sp-transfer-status" role="status"></p>';
+  sec.innerHTML='<h2>'+e(L.summary)+'</h2><p>'+e(L.progressNote)+'</p><div class="sp-summary-table"><table><thead><tr><th>IT/LAB</th>'+names.map(x=>'<th>'+e(x)+'</th>').join('')+'<th>'+e(L.score)+'</th></tr></thead><tbody>'+Array.from({length:8},(_,i)=>{const n=i+1,s=read(n),st=status(n,s);return '<tr><td><a href="lesson-0'+n+'.html?lang='+lang+'">'+n+'. '+e(ui.stages[i])+'</a></td>'+st.map((x,j)=>'<td title="'+e(x?L.done:L.todo)+'" aria-label="'+e(x?L.done:L.todo)+'">'+(x?'✓':'—')+(j>=2?'<small> '+e(L.self)+'</small>':'')+'</td>').join('')+'<td>'+(Number.isInteger(s.best)?s.best+' / 6':'—')+'</td></tr>';}).join('')+'</tbody></table></div><p><strong>'+e(L.final)+': '+rubric(8,read(8)).score+' / 40 · '+e(rubric(8,read(8)).passed?L.passed:L.notPassed)+'</strong></p>'+reviewHTML()+'<p class="small">'+e(L.privacy)+'</p><div class="row"><button type="button" class="button" id="sp-export">'+e(L.exportProgress)+'</button><label class="button">'+e(L.importProgress)+'<input type="file" id="sp-import" accept="application/json,.json" style="max-width:180px"></label></div><p id="sp-transfer-status" role="status"></p>';
   sec.querySelector('#sp-export').onclick=()=>{const lessons={};for(let n=1;n<=8;n++)lessons[n]=read(n);download('itlab-stage01-progress.json',JSON.stringify({format:'itlab-stage01-progress-v1',lessons},null,2),'application/json');};
   sec.querySelector('#sp-import').onchange=async ev=>{
     const f=ev.target.files?.[0], msg=sec.querySelector('#sp-transfer-status');if(!f)return;
@@ -166,5 +177,5 @@ function sanitize(n,s){
  }
  return a;
 }
-window.ITLAB_SP={data,key,read,initialize,status,completed,updateProgress,quiz,report,overview,rubric,sanitize};
+window.ITLAB_SP={data,key,read,initialize,status,completed,updateProgress,quiz,report,overview,rubric,sanitize,resetSimulation};
 })();
