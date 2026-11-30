@@ -1,0 +1,29 @@
+name: Stage 1 self-paced browser acceptance
+on:
+  push:
+    branches: [stage01-self-paced, main]
+    paths:
+      - 'docs/interactive/stage-01/**'
+      - 'tests/stage01-self-paced.cjs'
+      - '.github/workflows/stage01-self-paced-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict --site-dir public
+      - run: npm install --no-save playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node --check docs/interactive/stage-01/self-paced-data.js && node --check docs/interactive/stage-01/self-paced.js && node --check docs/interactive/stage-01/app.js
+      - run: node tests/stage01-self-paced.cjs public
