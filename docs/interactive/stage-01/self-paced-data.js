@@ -617,7 +617,8 @@ window.ITLAB_SP_DATA={
             "Создайте учебное дерево",
             [
               "Win+E → Документы. Создайте it-course\\stage01\\files-lab и внутри input, working, result, backup.",
-              "Откройте Блокнот, напишите «Заметка 1», сохраните в input как notes.txt; аналогично tasks.txt с двумя задачами. Включите Вид → Показать → Расширения имён файлов."
+              "Откройте Блокнот, напишите «Заметка 1», сохраните в input как notes.txt; аналогично tasks.txt с двумя задачами. Включите Вид → Показать → Расширения имён файлов.",
+              "Щёлкните правой кнопкой notes.txt → Свойства: запишите размер в байтах и дату изменения. Проверьте, что это текстовый файл."
             ],
             "input/notes.txt и input/tasks.txt существуют, остальные папки пусты; расширения видимы.",
             "Если получилось notes.txt.txt, переименуйте только учебный файл. При сохранении в Блокноте выберите «Все файлы», если нужно."
@@ -695,7 +696,8 @@ window.ITLAB_SP_DATA={
             "Create the practice tree",
             [
               "Win+E → Documents. Create it-course\\stage01\\files-lab and input, working, result, backup inside it.",
-              "Open Notepad, type 'Note 1' and save input/notes.txt; create tasks.txt with two tasks. Enable View → Show → File name extensions."
+              "Open Notepad, type 'Note 1' and save input/notes.txt; create tasks.txt with two tasks. Enable View → Show → File name extensions.",
+              "Right-click notes.txt → Properties; record size in bytes and modification date. Confirm it is a text file."
             ],
             "input/notes.txt and input/tasks.txt exist; other folders are empty; extensions visible.",
             "If you get notes.txt.txt, rename only the practice file. In Notepad use All files when needed."
@@ -773,7 +775,8 @@ window.ITLAB_SP_DATA={
             "Ստեղծեք ուսումնական պանակները",
             [
               "Win+E → Documents։ Ստեղծեք it-course\\stage01\\files-lab և ներսում input, working, result, backup պանակները։",
-              "Notepad-ում գրեք «Նշում 1», պահեք input/notes.txt անունով։ Նույն կերպ ստեղծեք tasks.txt՝ երկու առաջադրանքով։ Միացրեք View → Show → File name extensions։"
+              "Notepad-ում գրեք «Նշում 1», պահեք input/notes.txt անունով։ Նույն կերպ ստեղծեք tasks.txt՝ երկու առաջադրանքով։ Միացրեք View → Show → File name extensions։",
+              "Աջ սեղմեք notes.txt-ի վրա → Properties։ Գրանցեք չափը բայթերով և փոփոխման ամսաթիվը։ Ստուգեք, որ այն տեքստային ֆայլ է։"
             ],
             "input/notes.txt և input/tasks.txt կան, մյուս պանակները դատարկ են, ընդլայնումները երևում են։",
             "Եթե ստացվել է notes.txt.txt, վերանվանեք միայն ուսումնական ֆայլը։ Notepad-ում անհրաժեշտության դեպքում ընտրեք All files։"
@@ -1116,7 +1119,7 @@ window.ITLAB_SP_DATA={
         ],
         "answers": [
           [
-            "Аутентификация проверяет, кто вы; авторизация определяет, что вам разрешено делать с ресурсом.",
+            "При входе под своей учётной записью пароль подтверждает, кто вы (аутентификация). Для папки с документами ACL определяет, разрешено ли вам читать, изменять или удалять файлы (авторизация).",
             [
               "Проверка личности",
               "Разрешение действий",
@@ -1193,7 +1196,7 @@ window.ITLAB_SP_DATA={
         ],
         "answers": [
           [
-            "Authentication verifies identity; authorization determines what actions are permitted on a resource.",
+            "Signing in with your password verifies your identity (authentication). For the private documents folder, its permissions determine whether you may read, modify or delete the files (authorization).",
             [
               "Identity verification",
               "Permission to act",
@@ -1270,7 +1273,7 @@ window.ITLAB_SP_DATA={
         ],
         "answers": [
           [
-            "Նույնականության հաստատումը (authentication) ստուգում է՝ ով եք, իսկ authorization-ը որոշում է՝ ինչ գործողություններ են թույլատրված։",
+            "Գաղտնաբառով հաշիվ մուտք գործելը հաստատում է՝ ով եք (authentication)։ Փաստաթղթերի պանակի իրավունքները որոշում են՝ կարող եք արդյոք կարդալ, փոխել կամ ջնջել ֆայլերը (authorization)։",
             [
               "Նույնականության ստուգում",
               "Գործողության թույլտվություն",
