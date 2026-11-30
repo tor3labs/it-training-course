@@ -26,21 +26,6 @@ function allDone(n){if(n===1){try{const s=JSON.parse(localStorage.getItem('it-la
 function progress(){if(lesson){const num=['sim','decision','quiz','report'].filter(x=>state.flags[x]).length;$('#progress-fill').style.width=(num*25)+'%';$('#progress-count').textContent=`${num} / 4`;}
   const summary=$('#stage-count');if(summary)summary.textContent=Array.from({length:8},(_,i)=>allDone(i+1)?1:0).reduce((a,b)=>a+b,0)+' / 8';}
 
-function addDetailedOutline() {
- const article=$('#article'), sidebar=$('#sidebar .sectionnav');
- if(!article||!sidebar)return;
- const headings=$('h2',article).filter(h=>h.textContent.trim().length>0);
- if(!headings.length)return;
- const details=document.createElement('details');details.className='topic-outline';details.open=!matchMedia('(max-width:1000px)').matches;
- const summary=document.createElement('summary');summary.textContent=`${L.reading} · ${headings.length}`;
- const list=document.createElement('div');list.className='topic-list';
- headings.forEach((h,i)=>{
-   if(!h.id)h.id=`topic-${String(i+1).padStart(2,'0')}`;
-   const a=document.createElement('a');a.href='#'+h.id;a.textContent=`${i+1}. ${h.textContent.trim()}`;
-   list.appendChild(a);
- });
- details.append(summary,list);sidebar.appendChild(details);
-}
 
 function nav(){document.documentElement.lang=lang;document.title=lesson?(D.title+' · IT/LAB'):L.stage_title;
  $('.brand').href=url(0);$('#home-link').href=url(0);$('#home-link').textContent=L.home;
@@ -52,7 +37,6 @@ function nav(){document.documentElement.lang=lang;document.title=lesson?(D.title
   $('#hero-start').href='#reading';$('#hero-try').href='#lab';
   $('#label-reading').textContent=L.reading;$('#label-lab').textContent=L.lab;$('#label-quiz').textContent=L.quiz;$('#label-report').textContent=L.report;
   $('#article').innerHTML=D.article;
-  addDetailedOutline();
   const lesson1=lesson<=2?url(1):url(lesson-1);
   $('#prev').href=lesson1;$('#prev').textContent=lesson===2?L.prev_lesson+' 1':'← '+L.prev_lesson;
   $('#next').href=lesson===8?url(0):url(lesson+1);$('#next').textContent=lesson===8?L.finish:L.next_lesson+' →';
